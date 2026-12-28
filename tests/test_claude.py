@@ -43,5 +43,5 @@ def test_failed_call_is_an_llm_error():
     client = FakeAnthropic(anthropic.APIConnectionError(request=request))
     llm = ClaudeLLM(model="test-model", client=client)
 
-    with pytest.raises(LLMError, match="Connection error"):
+    with pytest.raises(LLMError, match="Claude call failed"):
         llm.extract("the instructions", "the offer", SCHEMA)
