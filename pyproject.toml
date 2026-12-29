@@ -1,7 +1,7 @@
 [project]
 name = "job-offer-analyzer"
 version = "0.1.0"
-description = "Add your description here"
+description = "Extracts job offers into validated data, matches them against a CV and answers contract questions from Polish labour law"
 readme = "README.md"
 authors = [
     { name = "lz", email = "ma.dorociak@gmail.com" }
@@ -15,17 +15,15 @@ dependencies = [
     "psycopg[binary]>=3.3.11",
     "pydantic>=2.14.4",
     "pypdf>=7.4.2",
+    "trafilatura>=2.4.0",
     "uvicorn>=0.58.0",
 ]
-
-[project.scripts]
-job-offer-analyzer = "job_offer_analyzer:main"
-
-[build-system]
-requires = ["uv_build>=0.13.7,<0.14.0"]
-build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
 ]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
