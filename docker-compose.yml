@@ -14,5 +14,16 @@ services:
       interval: 3s
       retries: 10
 
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://app:app@db:5432/offers
+    depends_on:
+      db:
+        condition: service_healthy
+
 volumes:
   db_data:
