@@ -1,7 +1,7 @@
 [project]
 name = "job-offer-analyzer"
 version = "0.1.0"
-description = "Add your description here"
+description = "Extracts job offers into validated data, matches them against a CV and answers contract questions from Polish labour law"
 readme = "README.md"
 authors = [
     { name = "lz", email = "ma.dorociak@gmail.com" }
