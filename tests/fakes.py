@@ -10,6 +10,15 @@ def message(text: str, stop_reason: str = "end_turn") -> Message:
         usage=Usage(input_tokens=100, output_tokens=10),
     )
 
+class FakeLLM:
+    def __init__(self, data: dict):
+        self.data = data
+        self.requests: list[dict] = []
+
+    def extract(self, system: str, text: str, schema: dict) -> dict:
+        self.requests.append({"system": system, "text": text, "schema": schema})
+        return self.data
+
 class FakeAnthropic:
     def __init__(self, *responses):
         self.responses = list(responses)

@@ -1,0 +1,21 @@
+Junior AI Engineer
+Przykładowa Firma Sp. z o.o.
+
+Nasze biuro mieści się w Krakowie.
+
+Czym się zajmiesz:
+- budowa narzędzi opartych na modelach językowych
+- przygotowanie danych i testów
+
+Wymagania:
+- bardzo dobra znajomość Pythona i SQL
+- znajomość Gita
+- angielski na poziomie B2
+
+Mile widziane:
+- Docker
+- doświadczenie z LangChain
+
+Oferujemy:
+- umowa o pracę: do 12 000 zł brutto miesięcznie
+- B2B: 90–120 zł netto + VAT za godzinę
