@@ -61,7 +61,7 @@ class Language(BaseModel):
 class JobOffer(BaseModel):
     title: str
     company: str
-    location: str | None = Field(description="Null when the offer doesn't say.")
+    location: str | None = Field(description="City only, without the street. Null when the offer doesn't say.")
     work_mode: WorkMode | None = Field(description="Null when offer doesn't say. Don't infer it from the location.")
     seniority: Seniority | None = Field(description="Null when the offer doesn't say.")
     salaries: list[Salary] = Field(description="One entry per contract type. Empty when no salary given.")

@@ -5,6 +5,7 @@ import psycopg
 from fastapi import FastAPI, Response
 
 from app.db import connect, migrate
+from app.extraction.routes import router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
@@ -13,6 +14,7 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
     yield
 
 app = FastAPI(title="Job Offer Analyzer", lifespan=lifespan)
+app.include_router(router)
 
 @app.get("/health")
 def health(response: Response) -> dict[str, str | None]:
