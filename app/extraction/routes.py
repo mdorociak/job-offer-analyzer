@@ -1,12 +1,13 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Form, HTTPException
+from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from pydantic import BaseModel, ValidationError
 
 from app.db import connect
 from app.extraction.models import JobOffer
 from app.extraction.offers import extract_offer
 from app.extraction.storage import load_offer, save_offer
+from app.extraction.documents import DocumentError, read_pdf
 from app.llm.base import LLM, LLMError
 from app.llm.factory import get_llm
 
@@ -16,13 +17,27 @@ class SavedOffer(BaseModel):
     id: int
     offer: JobOffer
 
+def read_input(text: str | None, file: UploadFile | None) -> str:
+    given = [value for value in (text, file) if value is not None]
+    if len(given) != 1:
+        raise DocumentError("Send exactly one of: text, file.")
+
+    if file is not None:
+        return read_pdf(file.file.read())
+    if not text.strip():
+        raise DocumentError("The offer text is empty.")
+    return text
+
 @router.post("/offers", status_code=201)
 def create_offer(
     llm: Annotated[LLM, Depends(get_llm)],
-    text: Annotated[str, Form()],
+    text: Annotated[str | None, Form()] = None,
+    file: Annotated[UploadFile | None, File()] = None,
 ) -> SavedOffer:
-    if not text.strip():
-        raise HTTPException(422, "The offer text is empty.")
+    try:
+        text = read_input(text, file)
+    except DocumentError as error:
+        raise HTTPException(422, str(error)) from error
 
     try:
         offer = extract_offer(llm, text)

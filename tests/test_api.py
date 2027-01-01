@@ -6,6 +6,7 @@ from app.llm.factory import get_llm
 from app.main import app
 from tests.fakes import FakeLLM
 from tests.test_offers import OFFER, answer
+from tests.test_documents import SAMPLES, pdf_without_text
 
 class BrokenLLM:
     def extract(self, system, text, schema):
@@ -40,3 +41,28 @@ def test_model_failure_is_502_and_saves_nothing(client):
     assert response.status_code == 502
     assert "max_tokens" in response.json()["detail"]
     assert client.get("offers/1").status_code == 404
+
+def test_offer_can_be_sent_as_a_pdf(client):
+    pdf = (SAMPLES / "junior-ai-engineer.pdf").read_bytes()
+
+    response = client.post("/offers", files={"file": ("offer.pdf", pdf)})
+
+    assert response.status_code == 201
+
+def test_scan_is_rejected_with_a_clear_message(client):
+    response = client.post("/offers", files={"file": ("scan.pdf", pdf_without_text())})
+
+    assert response.status_code == 422
+    assert "OCR" in response.json()["detail"]
+
+def test_text_and_file_together_are_rejected(client):
+    response = client.post(
+        "/offers", data={"text": OFFER}, files={"file": ("offer.pdf", b"anything")}
+    )
+
+    assert response.status_code == 422
+
+def test_nothing_sent_is_rejected(client):
+    response = client.post("/offers")
+
+    assert response.status_code == 422
